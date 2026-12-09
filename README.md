@@ -30,7 +30,7 @@ Para rodar na hora: aba **Actions → Atualizar base fiscal → Run workflow**.
 1. **Settings → Pages → Source: GitHub Actions.**
 2. **Settings → Secrets and variables → Actions:**
    - *Secret* `SLACK_WEBHOOK_URL`: o endereço do Incoming Webhook do canal do Slack.
-   - *Variable* `SITE_URL`: endereço público do site (usado no link do aviso).
+   - *Variable* `SITE_URL` (opcional): endereço do site nos avisos. Sem ela, usa o endereço do GitHub Pages.
 3. **Settings → Actions → General → Workflow permissions:** marcar
    *Read and write* e *Allow GitHub Actions to create and approve pull requests*.
 4. Domínio próprio: **Settings → Pages → Custom domain** (ex.: `codigos.seudominio.com.br`)

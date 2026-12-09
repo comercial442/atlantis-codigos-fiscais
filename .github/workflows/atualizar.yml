@@ -99,7 +99,7 @@ jobs:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           MODO: ${{ steps.r.outputs.modo }}
           PR_URL: ${{ steps.pr.outputs.pull-request-url }}
-          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://comercial442.github.io/atlantis-codigos-fiscais/' }}
         run: |
           if [ "$MODO" = "revisar" ]; then
             { echo ":warning: *Atualização aguardando aprovação da equipe Fiscal*"; cat .atualizacao/slack.txt; } > .atualizacao/msg.txt
