@@ -1,0 +1,125 @@
+name: Atualizar base fiscal
+
+on:
+  schedule:
+    - cron: "17 9 * * *"   # todo dia às 06:17 (horário de Brasília)
+  workflow_dispatch:         # botão "Run workflow" para rodar na hora
+  push:
+    branches: [main]
+    paths:                   # revisão de CNAE ou mudança no visual do site
+      - "dados/revisao_cnae_claude.txt"
+      - "pagina/**"
+      - "marca/**"
+      - "scripts/**"
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: atualizar
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    outputs:
+      publicar: ${{ steps.gravar.outputs.publicar }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install openpyxl==3.1.5
+
+      - name: Baixar a base oficial da Receita Federal
+        run: git clone --depth 1 https://github.com/ReceitaFederal/calculadora-rtc-regime-regular.git "$RUNNER_TEMP/receita"
+
+      - name: Verificar fontes, gerar e comparar
+        id: r
+        run: python3 scripts/atualizar.py "$RUNNER_TEMP/receita"
+
+      - name: Montar o site
+        env:
+          MUDOU: ${{ steps.r.outputs.mudou }}
+        run: |
+          if [ "$MUDOU" = "true" ]; then
+            python3 scripts/montar_site.py . .atualizacao/novo .atualizacao/resumo.json
+          else
+            python3 scripts/montar_site.py . .atualizacao/novo
+          fi
+          git status --short
+
+      - name: Abrir pedido de aprovação
+        id: pr
+        if: steps.r.outputs.modo == 'revisar'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: atualizacao-base
+          delete-branch: true
+          title: "Conferir: ${{ steps.r.outputs.titulo }}"
+          body-path: .atualizacao/resumo.md
+          commit-message: "Atualização da base (aguardando conferência): ${{ steps.r.outputs.titulo }}"
+          add-paths: |
+            site/**
+            fontes.json
+            fontes/nfse/**
+            dados/cnae.json
+            revisao/**
+
+      - name: Publicar direto
+        id: gravar
+        if: steps.r.outputs.modo == 'publicar'
+        env:
+          TITULO: ${{ steps.r.outputs.titulo }}
+        run: |
+          git add site fontes.json fontes/nfse dados/cnae.json revisao
+          if git diff --cached --quiet; then
+            echo "Nada a publicar."
+            exit 0
+          fi
+          git config user.name "robo-atlantis"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualização da base: $TITULO"
+          git push
+          echo "publicar=true" >> "$GITHUB_OUTPUT"
+
+      - name: Avisar no Slack
+        # avisa quando publicou, ou quando o pedido de aprovação foi aberto ou mudou (não repete todo dia)
+        if: >-
+          (steps.gravar.outputs.publicar == 'true' && steps.r.outputs.mudou == 'true') ||
+          steps.pr.outputs.pull-request-operation == 'created' ||
+          steps.pr.outputs.pull-request-operation == 'updated'
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          MODO: ${{ steps.r.outputs.modo }}
+          PR_URL: ${{ steps.pr.outputs.pull-request-url }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          if [ "$MODO" = "revisar" ]; then
+            { echo ":warning: *Atualização aguardando aprovação da equipe Fiscal*"; cat .atualizacao/slack.txt; } > .atualizacao/msg.txt
+            python3 scripts/avisar_slack.py .atualizacao/msg.txt "$PR_URL"
+          else
+            { echo ":white_check_mark: *Site de códigos fiscais atualizado*"; cat .atualizacao/slack.txt; } > .atualizacao/msg.txt
+            python3 scripts/avisar_slack.py .atualizacao/msg.txt "$SITE_URL"
+          fi
+
+      - name: Avisar falha no Slack
+        if: failure()
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          echo ":x: *A atualização automática dos códigos fiscais falhou.* O site continua com a versão anterior." > "$RUNNER_TEMP/falha.txt"
+          python3 scripts/avisar_slack.py "$RUNNER_TEMP/falha.txt" "$RUN_URL"
+
+  publicar:
+    needs: atualizar
+    if: needs.atualizar.outputs.publicar == 'true'
+    uses: ./.github/workflows/publicar.yml
+    secrets: inherit

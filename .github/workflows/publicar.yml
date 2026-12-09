@@ -1,0 +1,41 @@
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**"]       # inclui as atualizações aprovadas pela equipe Fiscal
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main          # pega o commit que o robô acabou de gravar
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Avisar no Slack que a atualização aprovada entrou no ar
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, 'atualizacao-base')
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          echo ":white_check_mark: *Atualização aprovada e publicada no site de códigos fiscais.*" > "$RUNNER_TEMP/ok.txt"
+          python3 scripts/avisar_slack.py "$RUNNER_TEMP/ok.txt" "${{ steps.deploy.outputs.page_url }}"

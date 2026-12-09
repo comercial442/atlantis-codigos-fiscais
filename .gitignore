@@ -1,0 +1,5 @@
+dados/base-receita.db
+.atualizacao/
+__pycache__/
+*.pyc
+prototipo/

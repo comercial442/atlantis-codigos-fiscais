@@ -1,0 +1,285 @@
+/* Tokens extraídos do Atlantis Design System (slide 'Ajuste de slide para design system') */
+:root{
+/* Brand (manual) */
+--atl-mist:#f2f2f2;
+--atl-green:#61e067;
+--atl-sky:#00aeff;
+--atl-ocean:#008cca;
+/* Logo gradient stops (sampled from the gradient lockup) */
+--atl-logo-blue:#0a88c9;
+--atl-logo-teal:#3fae8f;
+/* Ocean/sky ramp */
+--atl-blue-50:#eaf7ff;
+--atl-blue-100:#cdeeff;
+--atl-blue-200:#99dcff;
+--atl-blue-300:#4cc5ff;
+--atl-blue-400:#00aeff;
+--atl-blue-500:#008cca;
+--atl-blue-600:#0073a7;
+--atl-blue-700:#005a83;
+--atl-blue-800:#00415f;
+--atl-blue-900:#032b3f;
+/* Green ramp */
+--atl-green-50:#ecfbed;
+--atl-green-100:#d2f6d4;
+--atl-green-300:#93ea97;
+--atl-green-400:#61e067;
+--atl-green-600:#2fa936;
+--atl-green-700:#21822a;
+/* Neutrals (cool grays anchored on #f2f2f2 and the manual's ink) */
+--atl-white:#ffffff;
+--atl-gray-50:#f7f8f9;
+--atl-gray-100:#f2f2f2;
+--atl-gray-200:#e3e6e9;
+--atl-gray-300:#cbd1d6;
+--atl-gray-400:#9aa3ab;
+--atl-gray-500:#6b757e;
+--atl-gray-600:#4c555d;
+--atl-gray-700:#353c42;
+--atl-gray-800:#24282c;
+--atl-gray-900:#1a1c1e;
+/* Status (additions; not in the manual) */
+--atl-amber:#f5a524;
+--atl-amber-50:#fff5e3;
+--atl-red:#e5484d;
+--atl-red-50:#fdecec;
+
+/* Semantic aliases */
+--fg-1:var(--atl-gray-900);
+--fg-2:var(--atl-gray-600);
+--fg-3:var(--atl-gray-500);
+--fg-on-brand:var(--atl-white);
+--fg-link:var(--atl-ocean);
+--bg-page:var(--atl-white);
+--bg-subtle:var(--atl-mist);
+--bg-brand:var(--atl-ocean);
+--bg-brand-deep:var(--atl-blue-800);
+--surface-card:var(--atl-white);
+--surface-muted:var(--atl-mist);
+--surface-inverse:var(--atl-blue-900);
+--border-1:var(--atl-gray-200);
+--border-2:var(--atl-gray-300);
+--border-focus:var(--atl-sky);
+--action-primary:var(--atl-ocean);
+--action-primary-hover:var(--atl-blue-600);
+--action-primary-active:var(--atl-blue-700);
+--action-accent:var(--atl-sky);
+--action-positive:var(--atl-green);
+--status-success:var(--atl-green-600);
+--status-success-bg:var(--atl-green-50);
+--status-info:var(--atl-ocean);
+--status-info-bg:var(--atl-blue-50);
+--status-warning:#b9740a;
+--status-warning-bg:var(--atl-amber-50);
+--status-danger:var(--atl-red);
+--status-danger-bg:var(--atl-red-50);
+--gradient-brand:linear-gradient(100deg,var(--atl-logo-blue) 0%,var(--atl-logo-teal) 100%);
+--gradient-sky:linear-gradient(135deg,var(--atl-sky) 0%,var(--atl-ocean) 100%);
+
+
+--font-display:'Montserrat',system-ui,sans-serif;
+--font-body:'Red Hat Display',system-ui,sans-serif;
+--weight-regular:400;
+--weight-medium:500;
+--weight-semibold:600;
+--weight-bold:700;
+--weight-black:800;
+--text-display:56px;
+--text-h1:40px;
+--text-h2:32px;
+--text-h3:24px;
+--text-h4:20px;
+--text-lg:18px;
+--text-md:16px;
+--text-sm:14px;
+--text-xs:12px;
+--leading-tight:1.1;
+--leading-snug:1.25;
+--leading-body:1.55;
+--tracking-display:-0.02em;
+--tracking-eyebrow:0.18em;
+/* Semantic */
+--type-title-family:var(--font-display);
+--type-title-weight:var(--weight-bold);
+--type-body-family:var(--font-body);
+--type-body-size:var(--text-md);
+
+
+--space-0:0;
+--space-1:4px;
+--space-2:8px;
+--space-3:12px;
+--space-4:16px;
+--space-5:20px;
+--space-6:24px;
+--space-8:32px;
+--space-10:40px;
+--space-12:48px;
+--space-16:64px;
+--space-20:80px;
+--radius-xs:4px;
+--radius-sm:6px;
+--radius-md:10px;
+--radius-lg:16px;
+--radius-xl:24px;
+--radius-pill:999px;
+--border-width:1px;
+--shadow-1:0 1px 2px rgba(3,43,63,.06),0 1px 3px rgba(3,43,63,.08);
+--shadow-2:0 4px 12px rgba(3,43,63,.08),0 2px 4px rgba(3,43,63,.05);
+--shadow-3:0 16px 40px rgba(3,43,63,.14),0 4px 10px rgba(3,43,63,.06);
+--focus-ring:0 0 0 3px rgba(0,174,255,.35);
+--ease-out:cubic-bezier(.2,.7,.2,1); /* @kind other */
+--duration-fast:120ms; /* @kind other */
+--duration-base:200ms; /* @kind other */
+--duration-slow:320ms; /* @kind other */
+--container-max:1200px;
+/* Semantic */
+--control-height-sm:32px;
+--control-height-md:40px;
+--control-height-lg:48px;
+--card-padding:var(--space-6);
+--card-radius:var(--radius-md);
+--control-radius:var(--radius-sm);
+
+
+/* Brand (manual) */
+--atl-mist:#f2f2f2;
+--atl-green:#61e067;
+--atl-sky:#00aeff;
+--atl-ocean:#008cca;
+/* Logo gradient stops (sampled from the gradient lockup) */
+--atl-logo-blue:#0a88c9;
+--atl-logo-teal:#3fae8f;
+/* Ocean/sky ramp */
+--atl-blue-50:#eaf7ff;
+--atl-blue-100:#cdeeff;
+--atl-blue-200:#99dcff;
+--atl-blue-300:#4cc5ff;
+--atl-blue-400:#00aeff;
+--atl-blue-500:#008cca;
+--atl-blue-600:#0073a7;
+--atl-blue-700:#005a83;
+--atl-blue-800:#00415f;
+--atl-blue-900:#032b3f;
+/* Green ramp */
+--atl-green-50:#ecfbed;
+--atl-green-100:#d2f6d4;
+--atl-green-300:#93ea97;
+--atl-green-400:#61e067;
+--atl-green-600:#2fa936;
+--atl-green-700:#21822a;
+/* Neutrals (cool grays anchored on #f2f2f2 and the manual's ink) */
+--atl-white:#ffffff;
+--atl-gray-50:#f7f8f9;
+--atl-gray-100:#f2f2f2;
+--atl-gray-200:#e3e6e9;
+--atl-gray-300:#cbd1d6;
+--atl-gray-400:#9aa3ab;
+--atl-gray-500:#6b757e;
+--atl-gray-600:#4c555d;
+--atl-gray-700:#353c42;
+--atl-gray-800:#24282c;
+--atl-gray-900:#1a1c1e;
+/* Status (additions; not in the manual) */
+--atl-amber:#f5a524;
+--atl-amber-50:#fff5e3;
+--atl-red:#e5484d;
+--atl-red-50:#fdecec;
+
+/* Semantic aliases */
+--fg-1:var(--atl-gray-900);
+--fg-2:var(--atl-gray-600);
+--fg-3:var(--atl-gray-500);
+--fg-on-brand:var(--atl-white);
+--fg-link:var(--atl-ocean);
+--bg-page:var(--atl-white);
+--bg-subtle:var(--atl-mist);
+--bg-brand:var(--atl-ocean);
+--bg-brand-deep:var(--atl-blue-800);
+--surface-card:var(--atl-white);
+--surface-muted:var(--atl-mist);
+--surface-inverse:var(--atl-blue-900);
+--border-1:var(--atl-gray-200);
+--border-2:var(--atl-gray-300);
+--border-focus:var(--atl-sky);
+--action-primary:var(--atl-ocean);
+--action-primary-hover:var(--atl-blue-600);
+--action-primary-active:var(--atl-blue-700);
+--action-accent:var(--atl-sky);
+--action-positive:var(--atl-green);
+--status-success:var(--atl-green-600);
+--status-success-bg:var(--atl-green-50);
+--status-info:var(--atl-ocean);
+--status-info-bg:var(--atl-blue-50);
+--status-warning:#b9740a;
+--status-warning-bg:var(--atl-amber-50);
+--status-danger:var(--atl-red);
+--status-danger-bg:var(--atl-red-50);
+--gradient-brand:linear-gradient(100deg,var(--atl-logo-blue) 0%,var(--atl-logo-teal) 100%);
+--gradient-sky:linear-gradient(135deg,var(--atl-sky) 0%,var(--atl-ocean) 100%);
+
+
+--font-display:'Montserrat',system-ui,sans-serif;
+--font-body:'Red Hat Display',system-ui,sans-serif;
+--weight-regular:400;
+--weight-medium:500;
+--weight-semibold:600;
+--weight-bold:700;
+--weight-black:800;
+--text-display:56px;
+--text-h1:40px;
+--text-h2:32px;
+--text-h3:24px;
+--text-h4:20px;
+--text-lg:18px;
+--text-md:16px;
+--text-sm:14px;
+--text-xs:12px;
+--leading-tight:1.1;
+--leading-snug:1.25;
+--leading-body:1.55;
+--tracking-display:-0.02em;
+--tracking-eyebrow:0.18em;
+/* Semantic */
+--type-title-family:var(--font-display);
+--type-title-weight:var(--weight-bold);
+--type-body-family:var(--font-body);
+--type-body-size:var(--text-md);
+
+
+--space-0:0;
+--space-1:4px;
+--space-2:8px;
+--space-3:12px;
+--space-4:16px;
+--space-5:20px;
+--space-6:24px;
+--space-8:32px;
+--space-10:40px;
+--space-12:48px;
+--space-16:64px;
+--space-20:80px;
+--radius-xs:4px;
+--radius-sm:6px;
+--radius-md:10px;
+--radius-lg:16px;
+--radius-xl:24px;
+--radius-pill:999px;
+--border-width:1px;
+--shadow-1:0 1px 2px rgba(3,43,63,.06),0 1px 3px rgba(3,43,63,.08);
+--shadow-2:0 4px 12px rgba(3,43,63,.08),0 2px 4px rgba(3,43,63,.05);
+--shadow-3:0 16px 40px rgba(3,43,63,.14),0 4px 10px rgba(3,43,63,.06);
+--focus-ring:0 0 0 3px rgba(0,174,255,.35);
+--ease-out:cubic-bezier(.2,.7,.2,1); /* @kind other */
+--duration-fast:120ms; /* @kind other */
+--duration-base:200ms; /* @kind other */
+--duration-slow:320ms; /* @kind other */
+--container-max:1200px;
+/* Semantic */
+--control-height-sm:32px;
+--control-height-md:40px;
+--control-height-lg:48px;
+--card-padding:var(--space-6);
+--card-radius:var(--radius-md);
+--control-radius:var(--radius-sm);
+}
