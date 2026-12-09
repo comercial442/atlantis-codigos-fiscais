@@ -1,0 +1,20 @@
+name: Testar aviso no Slack
+
+on:
+  workflow_dispatch:
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enviar mensagem de teste
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK_URL" ]; then
+            echo "::error::O segredo SLACK_WEBHOOK_URL não está cadastrado no repositório."
+            exit 1
+          fi
+          echo ":wave: *Teste do robô de códigos fiscais da Atlantis.* Se você está lendo isto, os avisos de atualização da base vão chegar neste canal." > "$RUNNER_TEMP/teste.txt"
+          python3 scripts/avisar_slack.py "$RUNNER_TEMP/teste.txt" "https://comercial442.github.io/atlantis-codigos-fiscais/"
