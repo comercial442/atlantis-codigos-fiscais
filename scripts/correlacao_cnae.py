@@ -127,9 +127,16 @@ for r in registros:
 
 # ---------- Saídas ----------
 out = BASE / "dados"; out.mkdir(exist_ok=True)
-json.dump({"fontes": {"cnae": "IBGE/CONCLA CNAE 2.3 subclasses", "simples": "Resolução CGSN 140/2018 Anexos VI e VII",
-                      "correlacao": "Referência Atlantis (proposta automática, em revisão)"},
-           "cnae": registros}, open(out / "cnae.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+conteudo = json.dumps({"fontes": {"cnae": "IBGE/CONCLA CNAE 2.3 subclasses", "simples": "Resolução CGSN 140/2018 Anexos VI e VII",
+                                  "correlacao": "Referência Atlantis (proposta automática, em revisão)"},
+                       "cnae": registros}, ensure_ascii=False, separators=(",", ":"))
+arq_json, arq_xlsx = out / "cnae.json", BASE / "revisao/correlacao_cnae_lc116_para_revisao.xlsx"
+# A planilha leva data e hora dentro do arquivo: só regrava quando a correlação mudou de fato,
+# para a rotina diária não criar commits sem mudança real.
+if arq_json.exists() and arq_xlsx.exists() and arq_json.read_text(encoding="utf-8") == conteudo:
+    print("Correlação CNAE sem mudanças; planilha de revisão mantida.")
+    sys.exit(0)
+arq_json.write_text(conteudo, encoding="utf-8")
 
 rev = BASE / "revisao"; rev.mkdir(exist_ok=True)
 wbo = openpyxl.Workbook(); ws = wbo.active; ws.title = "CNAE x LC 116"
