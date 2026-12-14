@@ -102,10 +102,10 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || 'https://codigosfiscais.atlantisdigital.com.br/' }}
         run: |
           if [ "$MODO" = "revisar" ]; then
-            { echo ":warning: *Atualização aguardando aprovação da equipe Fiscal*"; cat .atualizacao/slack.txt; } > .atualizacao/msg.txt
+            { echo ":warning: *Atualização aguardando aprovação da equipe Fiscal*"; cat .atualizacao/slack.txt; echo "Fontes: $(python3 scripts/versoes_slack.py .)"; } > .atualizacao/msg.txt
             python3 scripts/avisar_slack.py .atualizacao/msg.txt "$PR_URL"
           else
-            { echo ":white_check_mark: *Site de códigos fiscais atualizado*"; cat .atualizacao/slack.txt; } > .atualizacao/msg.txt
+            { echo ":white_check_mark: *Site de códigos fiscais atualizado*"; cat .atualizacao/slack.txt; echo "Fontes: $(python3 scripts/versoes_slack.py .)"; } > .atualizacao/msg.txt
             python3 scripts/avisar_slack.py .atualizacao/msg.txt "$SITE_URL"
           fi
 
@@ -122,7 +122,7 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || 'https://codigosfiscais.atlantisdigital.com.br/' }}
         run: |
           QUANDO=$(TZ=America/Sao_Paulo date '+%d/%m/%Y às %H:%M')
-          VERSOES=$(python3 -c "import json;r=json.load(open('.atualizacao/resumo.json'));print(f\"Base da Receita {r['versao']} · NFS-e Anexo VIII v{r['nfse']}\")")
+          VERSOES=$(python3 scripts/versoes_slack.py .)
           if [ "$MODO" = "revisar" ]; then
             { echo ":hourglass_flowing_sand: *Rotina executada em $QUANDO.* Nada novo desde o último aviso, mas ainda há uma atualização *aguardando aprovação* da equipe Fiscal."; echo "$VERSOES"; } > .atualizacao/msg.txt
             LINK="$PR_URL"

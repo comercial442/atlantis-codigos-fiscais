@@ -19,7 +19,7 @@ versao = migr[-1].name.split("__")[0]
 commit = subprocess.run(["git", "-C", str(RECEITA), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
 r = fontes["receita"]
 res["receita"] = {"mudou": commit != r["commit"], "de": r["versao"], "para": versao}
-r.update(versao=versao, commit=commit)
+r.update(versao=versao, commit=commit, arquivo=migr[-1].name)
 
 # ---------- NFS-e Anexo VIII ----------
 n = fontes["nfse_anexo_viii"]
