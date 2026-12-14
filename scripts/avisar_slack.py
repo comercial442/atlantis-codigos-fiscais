@@ -15,6 +15,6 @@ url = os.environ.get("SLACK_WEBHOOK_URL", "").strip()
 if not url:
     print("SLACK_WEBHOOK_URL não configurado. Mensagem que seria enviada:\n" + texto)
     sys.exit(0)
-req = urllib.request.Request(url, data=json.dumps({"text": texto}).encode(), headers={"Content-Type": "application/json"})
+req = urllib.request.Request(url, data=json.dumps({"text": texto, "unfurl_links": False, "unfurl_media": False}).encode(), headers={"Content-Type": "application/json"})
 with urllib.request.urlopen(req, timeout=30) as r:
     print("Slack:", r.status)

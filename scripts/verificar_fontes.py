@@ -5,7 +5,7 @@ Uso: python3 scripts/verificar_fontes.py <raiz_do_projeto> <clone_do_repositorio
 - NFS-e: procura na página oficial o link mais recente do Anexo VIII e, se for novo, baixa a planilha.
 Imprime um JSON com o que mudou. Se a página da NFS-e não responder, segue com a planilha atual e avisa.
 """
-import json, re, subprocess, sys, urllib.request
+import json, re, socket, subprocess, sys, time, urllib.request
 from pathlib import Path
 
 RAIZ, RECEITA = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
@@ -24,9 +24,18 @@ r.update(versao=versao, commit=commit, arquivo=migr[-1].name)
 # ---------- NFS-e Anexo VIII ----------
 n = fontes["nfse_anexo_viii"]
 UA = {"User-Agent": "Mozilla/5.0 (atualizador de codigos fiscais)"}
-def baixar(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as resp:
-        return resp.read()
+# Os servidores do GitHub nem sempre têm rota IPv6: força IPv4 e tenta de novo antes de desistir.
+_gai = socket.getaddrinfo
+socket.getaddrinfo = lambda host, port, family=0, *a, **k: _gai(host, port, socket.AF_INET, *a, **k)
+def baixar(url, tentativas=3):
+    for i in range(tentativas):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as resp:
+                return resp.read()
+        except Exception:
+            if i == tentativas - 1:
+                raise
+            time.sleep(10 * (i + 1))
 def chave(nome):  # anexo_viii-tabela-correlacao-v01-02-00-20261026.xlsx -> ((1,2,0), "20261026")
     m = re.search(r"v(\d+)-(\d+)-(\d+)(?:-(\d{8}))?", nome)
     return (tuple(int(x) for x in m.groups()[:3]), m.group(4) or "") if m else ((0, 0, 0), "")
