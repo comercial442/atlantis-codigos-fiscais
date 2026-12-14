@@ -29,9 +29,11 @@ rodar(RAIZ / "scripts/exportar_site.py", RAIZ, TMP / "novo")
 print(rodar(RAIZ / "scripts/comparar.py", RAIZ / "site", TMP / "novo", TMP))
 
 res = json.load(open(TMP / "resumo.json", encoding="utf-8"))
-if fontes["avisos"]:
+avisos = "\n".join(f":information_source: {a}" for a in fontes["avisos"])
+(TMP / "avisos.txt").write_text(avisos, encoding="utf-8")
+if avisos:
     with open(TMP / "slack.txt", "a", encoding="utf-8") as f:
-        f.write("\n" + "\n".join(f":information_source: {a}" for a in fontes["avisos"]))
+        f.write("\n" + avisos)
 modo = "revisar" if res["bloqueado"] else "publicar"
 saida = {"mudou": str(res["mudou"]).lower(), "modo": modo, "titulo": res["titulo"],
          "avisos": str(bool(fontes["avisos"])).lower()}

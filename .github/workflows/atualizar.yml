@@ -109,6 +109,30 @@ jobs:
             python3 scripts/avisar_slack.py .atualizacao/msg.txt "$SITE_URL"
           fi
 
+      - name: Avisar no Slack que a rotina rodou sem mudanças
+        # só nas execuções diárias ou manuais (não quando alguém altera o visual do site)
+        if: >-
+          github.event_name != 'push' &&
+          ((steps.r.outputs.modo == 'publicar' && steps.r.outputs.mudou != 'true') ||
+           (steps.r.outputs.modo == 'revisar' && steps.pr.outputs.pull-request-operation == 'none'))
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          MODO: ${{ steps.r.outputs.modo }}
+          PR_URL: ${{ steps.pr.outputs.pull-request-url }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://codigosfiscais.atlantisdigital.com.br/' }}
+        run: |
+          QUANDO=$(TZ=America/Sao_Paulo date '+%d/%m/%Y às %H:%M')
+          VERSOES=$(python3 -c "import json;r=json.load(open('.atualizacao/resumo.json'));print(f\"Base da Receita {r['versao']} · NFS-e Anexo VIII v{r['nfse']}\")")
+          if [ "$MODO" = "revisar" ]; then
+            { echo ":hourglass_flowing_sand: *Rotina executada em $QUANDO.* Nada novo desde o último aviso, mas ainda há uma atualização *aguardando aprovação* da equipe Fiscal."; echo "$VERSOES"; } > .atualizacao/msg.txt
+            LINK="$PR_URL"
+          else
+            { echo ":white_check_mark: *Rotina executada em $QUANDO: nenhuma mudança nas fontes oficiais.*"; echo "O site continua atualizado ($VERSOES)."; } > .atualizacao/msg.txt
+            LINK="$SITE_URL"
+          fi
+          if [ -s .atualizacao/avisos.txt ]; then cat .atualizacao/avisos.txt >> .atualizacao/msg.txt; fi
+          python3 scripts/avisar_slack.py .atualizacao/msg.txt "$LINK"
+
       - name: Avisar falha no Slack
         if: failure()
         env:
