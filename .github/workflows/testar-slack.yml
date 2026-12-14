@@ -17,4 +17,4 @@ jobs:
             exit 1
           fi
           echo ":wave: *Teste do robô de códigos fiscais da Atlantis.* Se você está lendo isto, os avisos de atualização da base vão chegar neste canal." > "$RUNNER_TEMP/teste.txt"
-          python3 scripts/avisar_slack.py "$RUNNER_TEMP/teste.txt" "https://comercial442.github.io/atlantis-codigos-fiscais/"
+          python3 scripts/avisar_slack.py "$RUNNER_TEMP/teste.txt" "https://codigosfiscais.atlantisdigital.com.br/"

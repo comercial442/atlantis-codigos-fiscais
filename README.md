@@ -1,5 +1,7 @@
 # Códigos Fiscais da Reforma — Atlantis
 
+Site interno (equipe Atlantis): https://codigosfiscais.atlantisdigital.com.br/
+
 Site de consulta aos códigos fiscais da Reforma Tributária do Consumo (LC 214/2025):
 serviços da LC 116 (NBS, indicador de operação, cClassTrib, Simples Nacional, CNAE),
 produtos por NCM e catálogo de cClassTrib/CST do IBS, CBS e Imposto Seletivo.
@@ -30,7 +32,7 @@ Para rodar na hora: aba **Actions → Atualizar base fiscal → Run workflow**.
 1. **Settings → Pages → Source: GitHub Actions.**
 2. **Settings → Secrets and variables → Actions:**
    - *Secret* `SLACK_WEBHOOK_URL`: o endereço do Incoming Webhook do canal do Slack.
-   - *Variable* `SITE_URL` (opcional): endereço do site nos avisos. Sem ela, usa o endereço do GitHub Pages.
+   - *Variable* `SITE_URL` (opcional): endereço do site nos avisos. Sem ela, usa https://codigosfiscais.atlantisdigital.com.br/
 3. **Settings → Actions → General → Workflow permissions:** marcar
    *Read and write* e *Allow GitHub Actions to create and approve pull requests*.
 4. Domínio próprio: **Settings → Pages → Custom domain** (ex.: `codigos.seudominio.com.br`)
