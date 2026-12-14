@@ -146,7 +146,7 @@ td small{display:block;color:var(--ink3)}
 a.cn:hover{border-color:var(--ocean)}
 .cn b{font-family:var(--display);color:var(--code);margin-right:6px}
 .cn .tag{margin-left:6px}
-.sim{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
 .sim label{font-size:13px;color:var(--ink3);display:flex;flex-direction:column;gap:4px}
 .sim input,.sim select{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--r-md);padding:10px;min-height:44px;font-variant-numeric:tabular-nums}
 .simout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;margin:12px 0 0}
@@ -176,7 +176,7 @@ footer strong{color:#fff}
 footer img{height:30px;width:auto}
 .proto{font-size:12px;color:#8fb4c7}
 
-@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.sim,.simout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.simout{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.opts{flex-direction:row;flex-wrap:wrap}.opt{flex:0 0 auto}.opt.c span{display:none}}
 @media(max-width:600px){.hero::before{width:26%;opacity:.35}.hero::after{width:12%;opacity:.5}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:4px}.tags{justify-content:flex-start;max-width:none}.search{padding-left:12px}.search input{font-size:16px}.search button{padding:12px}.card header{padding:20px 64px 20px 20px}.card .body{padding:20px}.sheet{padding:8px}}
 @media(prefers-reduced-motion:no-preference){.card{animation:up .22s ease-out}@keyframes up{from{transform:translateY(12px);opacity:0}}}
@@ -207,10 +207,10 @@ footer img{height:30px;width:auto}
 
 <section class="time" aria-labelledby="tl"><div class="wrap">
  <h2 id="tl">Como a transição acontece</h2>
- <p>Calendário da EC 132/2023 e da LC 214/2025. Os percentuais de 2027 em diante dependem das alíquotas de referência, que ainda serão fixadas pelo Senado.</p>
+ <p>Calendário da EC 132/2023 e da LC 214/2025. O Senado fixa as alíquotas de referência a cada ano: a da CBS para 2027 já foi definida (Resolução do Senado nº 61/2026).</p>
  <ol class="steps" id="steps">
   <li data-a="2026" data-b="2026"><span class="y">2026</span><p><strong>Ano de teste.</strong> CBS de 0,9% e IBS de 0,1% destacados nos documentos fiscais, com cClassTrib e CST.</p></li>
-  <li data-a="2027" data-b="2028"><span class="y">2027–2028</span><p><strong>CBS integral.</strong> PIS e Cofins são extintos e começa o Imposto Seletivo. O IBS segue em 0,1%.</p></li>
+  <li data-a="2027" data-b="2028"><span class="y">2027–2028</span><p><strong>CBS integral.</strong> Alíquota de referência de 10,5%, com 10,4% efetivos em 2027 e 2028. PIS e Cofins são extintos e começa o Imposto Seletivo. O IBS segue em 0,1%.</p></li>
   <li data-a="2029" data-b="2032"><span class="y">2029–2032</span><p><strong>IBS sobe aos poucos.</strong> ICMS e ISS caem para 90%, 80%, 70% e 60% das alíquotas atuais.</p></li>
   <li data-a="2033" data-b="2999"><span class="y">2033</span><p><strong>Modelo completo.</strong> ICMS e ISS deixam de existir. IBS e CBS passam a valer integralmente.</p></li>
  </ol>
@@ -338,14 +338,22 @@ function simHtml(ccs){
  <div class="sim" id="sim">
   <label>cClassTrib<select id="sc">${ccs.map(c=>`<option value="${c.cd}">${c.cd}${redOf(c)?' · redução '+pct(redOf(c)):''}</option>`).join('')}</select></label>
   <label>Valor da operação (R$)<input id="sv" inputmode="decimal" value="1.000,00"></label>
-  <label>CBS de referência (%)<input id="sb" inputmode="decimal" value="8,8"></label>
-  <label>IBS de referência (%)<input id="si" inputmode="decimal" value="17,7"></label>
+  <label>Cenário<select id="sa">${Object.entries(CENARIOS).map(([k,c])=>`<option value="${k}" ${k===CEN_PADRAO?'selected':''}>${c.nome}</option>`).join('')}</select></label>
+  <label>CBS (%)<input id="sb" inputmode="decimal"></label>
+  <label>IBS (%)<input id="si" inputmode="decimal"></label>
  </div>
  <dl class="simout" id="so"></dl>
- <p class="note i">Estimativa para o modelo completo, a partir de 2033. As alíquotas de 8,8% (CBS) e 17,7% (IBS) são a projeção usada nos estudos da reforma e ainda serão fixadas pelo Senado; edite os campos para simular. Em 2026 o destaque é de 0,9% de CBS e 0,1% de IBS.</p>`;
+ <p class="note i" id="sn"></p>`;
 }
+const CENARIOS={
+ '2026':{nome:'2026 · ano de teste',cbs:'0,9',ibs:'0,1',nota:'Ano de teste: CBS de 0,9% e IBS de 0,1% destacados no documento fiscal (LC 214/2025).'},
+ '2027':{nome:'2027 · CBS oficial',cbs:'10,4',ibs:'0,1',nota:'CBS de 10,4%: alíquota de referência de 10,5% fixada pela Resolução do Senado nº 61/2026, menos 0,1 ponto em 2027 e 2028. IBS de 0,1% (0,05% estadual e 0,05% municipal). ICMS e ISS continuam existindo e não entram nesta conta.'},
+ 'livre':{nome:'Personalizado',cbs:'10,5',ibs:'',nota:'Informe as alíquotas que quiser simular. A alíquota de referência do IBS para o modelo completo ainda não foi fixada pelo Senado.'}};
+const CEN_PADRAO='2027';
 function bindSim(){
  const sim=$('#sim');if(!sim)return;
+ const aplica=()=>{const c=CENARIOS[$('#sa').value];$('#sb').value=c.cbs;$('#si').value=c.ibs;$('#sn').textContent=c.nota;$('#sb').dispatchEvent(new Event('input',{bubbles:true}))};
+ $('#sa').addEventListener('change',aplica);aplica();
  const num=s=>{const v=parseFloat(String(s).replace(/\./g,'').replace(',','.'));return isFinite(v)?v:0};
  const calc=()=>{const c=cls($('#sc').value),s=c?cstOf(c.cst):{},v=num($('#sv').value),rb=num($('#sb').value)/100,ri=num($('#si').value)/100;
   const zero=/^4/.test(s.cd||'');
